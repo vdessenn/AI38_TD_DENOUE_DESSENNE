@@ -33,10 +33,23 @@ public class DoorLockByHandle : MonoBehaviour
 
     void Update()
     {
-        // TODO (à écrire toi-même, cf. annexe du sujet) :
-        //  - sortir si une référence essentielle est null
-        //  - si !isUnlocked : handleGrab.isSelected && HandleAngle >= unlockAngle -> UnlockDoor()
-        //  - sinon : si !handleGrab.isSelected && |doorJoint.angle| <= doorClosedAngleTolerance -> LockDoor()
+        // V1 : handleJoint ; V2 : handleRotator (pas de Hinge sur la poignée)
+        if (handleGrab == null || (handleJoint == null && handleRotator == null) || doorJoint == null) return;
+
+        if (!isUnlocked)
+        {
+            if (handleGrab.isSelected && HandleAngle >= unlockAngle)
+            {
+                UnlockDoor();
+            }
+        }
+        else
+        {
+            if (!handleGrab.isSelected && Mathf.Abs(doorJoint.angle) <= doorClosedAngleTolerance)
+            {
+                LockDoor();
+            }
+        }
     }
 
     public void UnlockDoor() { isUnlocked = true;  doorBody.constraints = unlockedConstraints; }
