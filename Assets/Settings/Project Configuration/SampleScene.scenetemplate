@@ -11,7 +11,7 @@ Texture2D:
     serializedVersion: 2
     Hash: 00000000000000000000000000000000
   m_IsAlphaChannelOptional: 0
-  serializedVersion: 4
+  serializedVersion: 3
   m_Width: 892
   m_Height: 540
   m_CompleteImageSize: 240840
@@ -60,7 +60,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   templateScene: {fileID: 102900000, guid: 55daccc09a3b69647bbab145b54a3ab3, type: 3}
   templateName: VR (Example)
-  description: A scene configured with full VR support, including interaction, locomotion, UI and other examples of best-practices for VR development.
+  description: A scene configured with full VR support, including interaction, locomotion,
+    UI and other examples of best-practices for VR development.
   preview: {fileID: -313791287703854912}
   dependencies:
   - dependency: {fileID: 2100000, guid: 7d02519ee5c8cb745b09b59fc3d367fe, type: 2}

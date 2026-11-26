@@ -175,9 +175,21 @@ namespace RayCursor
         /**
          * <summary>Return true only during the frame the selection button is pressed but was not pressed the frame before (like Input.GetButtonDown()).</summary>
          */
+        // Projet en Input System seul : les axes legacy "RayCursorSelect/Touch/TouchY" n'existent pas.
+        // Gachette = selection, joystick touche = mode manuel, joystick Y = distance du curseur (manette droite).
+        static readonly UnityEngine.InputSystem.InputAction selectAction =
+            new UnityEngine.InputSystem.InputAction("RayCursorSelect", binding: "<XRController>{RightHand}/{TriggerButton}");
+        static readonly UnityEngine.InputSystem.InputAction touchAction =
+            new UnityEngine.InputSystem.InputAction("RayCursorTouch", binding: "<XRController>{RightHand}/{Primary2DAxisTouch}");
+        static readonly UnityEngine.InputSystem.InputAction axisAction =
+            new UnityEngine.InputSystem.InputAction("RayCursorTouchY", binding: "<XRController>{RightHand}/{Primary2DAxis}");
+
+        void OnEnable() { selectAction.Enable(); touchAction.Enable(); axisAction.Enable(); }
+        void OnDisable() { selectAction.Disable(); touchAction.Disable(); axisAction.Disable(); }
+
         internal bool GetInputSelect()
         {
-            return Input.GetButtonDown("RayCursorSelect");
+            return selectAction.WasPressedThisFrame();
         }
 
         /**
@@ -185,12 +197,12 @@ namespace RayCursor
          */
         internal bool GetInputTouch()
         {
-            return Input.GetButton("RayCursorTouch");
+            return touchAction.IsPressed();
         }
 
         internal float GetInputTouchY()
         {
-            return Input.GetAxis("RayCursorTouchY");
+            return axisAction.ReadValue<Vector2>().y;
         }
     }
 

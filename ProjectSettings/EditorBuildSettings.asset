@@ -7,13 +7,13 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/TD01/VRSelection_TD.unity
-    guid: 11f194339db1f68489d79f71cdd23558
+    guid: 318cd28160c354f479322437a154884b
   - enabled: 1
     path: Assets/Scenes/TD01/RayCursor.unity
-    guid: cf25bf4f985dbeb4ba280fa058c836d2
+    guid: 5928bf182b93f4858a55e26db5a86b23
   - enabled: 1
-    path: Assets/Scenes/TD02/SampleScene/SampleScene.unity
-    guid: 55daccc09a3b69647bbab145b54a3ab3
+    path: Assets/Scenes/TD02/TD02_Portes.unity
+    guid: 30dab61662bd0483f8ad1bc7e7c3d783
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260, type: 2}
     Unity.XR.WindowsMR.Settings: {fileID: 11400000, guid: dc5a169419fa04987b057f65238cf3ba, type: 2}
