@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/TD01/Scenes/RayCursor.unity
     guid: 5928bf182b93f4858a55e26db5a86b23
   - enabled: 1
-    path: Assets/TD02/Scenes/TD02_Portes.unity
+    path: Assets/TD02/Scenes/TD02.unity
     guid: 30dab61662bd0483f8ad1bc7e7c3d783
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260, type: 2}
