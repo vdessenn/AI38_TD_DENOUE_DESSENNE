@@ -11,6 +11,7 @@ public class HeadInHandController : MonoBehaviour
     public float gain = 1f;                      // amplification du mouvement
 
     bool isActive;
+    public bool IsActive => isActive;   // lu par ThirdPersonCameraBoomVR pour ne pas écraser le déplacement
     Vector3 originStartPos;
     Vector3 handStartPos;
 

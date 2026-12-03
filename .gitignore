@@ -112,3 +112,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Package AI Assistant (pilotage MCP de l'editeur), non versionne
+ProjectSettings/Packages/com.unity.ai.assistant/

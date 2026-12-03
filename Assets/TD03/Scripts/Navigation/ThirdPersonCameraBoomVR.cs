@@ -11,8 +11,11 @@ public class ThirdPersonCameraBoomVR : MonoBehaviour
     public float lateralMax = 1f;   // décalage latéral maximal
     public float followSpeed = 5f;  // lissage
 
+    public HeadInHandController headInHand;   // facultatif : la perche se met en pause pendant Head-in-Hand
+
     void LateUpdate()
     {
+        if (headInHand != null && headInHand.IsActive) return;
         // Cap de la perche = orientation du rig (tournée par Snap/Continuous Turn), pas celle de l'avatar :
         // sinon, quand l'avatar se retourne (recul), la caméra traverse l'avatar de l'autre côté.
         Vector3 forward = transform.forward;
